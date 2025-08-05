@@ -668,10 +668,6 @@ Choose your preferred language of abuse! 🗣️💀"""
             # Initialize scheduler
             self.scheduler = MongoTomScheduler(self, self.roast_generator)
             
-            # Start the bot
-            await self.application.initialize()
-            await self.application.start()
-            
             # Start scheduler in background
             await self.scheduler.start_scheduler()
             
@@ -687,15 +683,11 @@ Choose your preferred language of abuse! 🗣️💀"""
             # Cleanup
             if self.scheduler:
                 await self.scheduler.stop_scheduler()
-            if self.application.running:
-                await self.application.stop()
     
     async def stop_bot(self):
         """Stop the bot and cleanup"""
         if self.scheduler:
             await self.scheduler.stop_scheduler()
-        if self.application.running:
-            await self.application.stop()
     
     def _check_rate_limit(self, user_id: int) -> bool:
         """Check if user is within rate limits"""

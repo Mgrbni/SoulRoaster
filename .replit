@@ -4,7 +4,7 @@ modules = ["python-3.11"]
 channel = "stable-25_05"
 
 [workflows]
-runButton = "Project"
+runButton = "Start Bot"
 
 [[workflows.workflow]]
 name = "Project"
@@ -18,6 +18,15 @@ args = "Mongo Tom Bot"
 [[workflows.workflow]]
 name = "Mongo Tom Bot"
 author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
+
+[[workflows.workflow]]
+name = "Start Bot"
+author = 46024847
+mode = "sequential"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"

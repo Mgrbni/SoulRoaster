@@ -150,7 +150,15 @@ class RoastGenerator:
     
     def _get_fallback_roast(self) -> str:
         """Return a brutal fallback roast when API fails"""
-        fallback_roasts = [
+        savage_fallbacks = [
+            "Mongo Tom's API is down, but at least I don't need internet to know you're a fucking disappointment.",
+            "I'd ask OpenAI for a roast, but even artificial intelligence can't handle this level of failure.",
+            "No GPT? No problem. I'll just remind you that you peaked in medical school and it's all downhill from here.",
+            "System error: Your existence cannot be computed. Have you tried uninstalling yourself?",
+            "Sorry, the AI can't connect—but you can't connect with reality either, so we're even.",
+            "Your life support system is working harder than this API, you walking midlife crisis.",
+            "I can't reach the OpenAI servers, but I can still reach deep into your insecurities and rip them out.",
+            "Error 500: Mongo Tom can't roast you because you're already burnt toast, you absolute medical mistake.",
             "My AI crashed trying to process your fucking stupidity, but that's still smarter than you! 🤖💥",
             "Error 404: Brain cells not found in your message, you absolute fucking moron! 💻",
             "My roast generator is broken, but not as broken as your pathetic excuse for intelligence! ⚡",
@@ -162,4 +170,4 @@ class RoastGenerator:
             "Holy shit, you broke my roast generator just by being yourself! That's impressively fucking awful! 💥"
         ]
         
-        return random.choice(fallback_roasts)
+        return random.choice(savage_fallbacks)

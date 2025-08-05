@@ -675,14 +675,10 @@ Choose your preferred language of abuse! 🗣️💀"""
             # Start scheduler in background
             await self.scheduler.start_scheduler()
             
-            # Start polling for updates
-            await self.application.updater.start_polling()
-            
             self.logger.info("Mongo Tom bot started successfully with all enhanced features!")
             
-            # Keep the bot running
-            await self.application.run_polling()
-
+            # Run polling (this will keep the bot running)
+            await self.application.run_polling(close_loop=False)
             
         except Exception as e:
             self.logger.error(f"Error starting bot: {e}")
@@ -691,13 +687,15 @@ Choose your preferred language of abuse! 🗣️💀"""
             # Cleanup
             if self.scheduler:
                 await self.scheduler.stop_scheduler()
-            await self.application.stop()
+            if self.application.running:
+                await self.application.stop()
     
     async def stop_bot(self):
         """Stop the bot and cleanup"""
         if self.scheduler:
             await self.scheduler.stop_scheduler()
-        await self.application.stop()
+        if self.application.running:
+            await self.application.stop()
     
     def _check_rate_limit(self, user_id: int) -> bool:
         """Check if user is within rate limits"""

@@ -51,6 +51,7 @@ class MongoTomBot:
         self.application.add_handler(CommandHandler("start", self.start_command))
         self.application.add_handler(CommandHandler("help", self.help_command))
         self.application.add_handler(CommandHandler("roast", self.roast_command))
+        self.application.add_handler(CommandHandler("status", self.status_command))
         
         # Enhanced command handlers
         self.application.add_handler(CommandHandler("score", self.score_command))
@@ -126,6 +127,44 @@ class MongoTomBot:
             return
         
         await self._send_roast(update, "demanded a roast")
+    
+    async def status_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Handle /status command - check OpenAI API connectivity"""
+        if not update.message:
+            return
+            
+        await update.message.reply_text("🔄 Checking OpenAI connection, hold your horses...")
+        
+        try:
+            # Test OpenAI API connectivity
+            test_response = await self.roast_generator.generate_roast(
+                "Status check.", 
+                "System Test"
+            )
+            
+            if test_response and len(test_response) > 10:
+                status_msg = (
+                    "✅ **OpenAI Status: OPERATIONAL**\n\n"
+                    f"API Response: {test_response[:100]}{'...' if len(test_response) > 100 else ''}\n\n"
+                    "All systems ready to absolutely destroy you! 🔥💀"
+                )
+            else:
+                status_msg = (
+                    "⚠️ **OpenAI Status: DEGRADED**\n\n"
+                    "API is responding but with weak-ass responses. "
+                    "Might still roast you, but probably won't hurt as much! 😤"
+                )
+                
+        except Exception as e:
+            self.logger.error(f"Status check failed: {e}")
+            status_msg = (
+                "❌ **OpenAI Status: DOWN**\n\n"
+                f"Error: {str(e)[:200]}{'...' if len(str(e)) > 200 else ''}\n\n"
+                "Fallback roasts are active - you'll still get destroyed, "
+                "just with pre-written insults instead of AI creativity! 💀"
+            )
+        
+        await update.message.reply_text(status_msg, parse_mode='Markdown')
     
     async def handle_message(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handle all incoming text messages with enhanced analysis and roasts"""

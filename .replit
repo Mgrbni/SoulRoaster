@@ -4,7 +4,7 @@ modules = ["python-3.11"]
 channel = "stable-25_05"
 
 [workflows]
-runButton = "Start Bot"
+runButton = "Mongo Tom Bot"
 
 [[workflows.workflow]]
 name = "Project"

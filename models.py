@@ -132,6 +132,10 @@ def get_or_create_user(telegram_id: str, username: str = None, first_name: str =
                 user.first_name = first_name
             user.last_active = datetime.utcnow()
             db.commit()
+            db.refresh(user)  # Ensure user is bound to session
+        
+        # Detach user from session to avoid session issues
+        db.expunge(user)
         return user
     finally:
         db.close()

@@ -640,11 +640,13 @@ Choose your preferred language of abuse! 🗣️💀"""
                     user.productivity_streak = 0  # Reset streak if no productivity
                 
                 db.commit()
+                db.refresh(user)
             
             db.close()
             
         except Exception as e:
             self.logger.error(f"Error updating user stats: {e}")
+            self.logger.error(f"Error details: {type(e).__name__}: {str(e)}")
     
     async def _generate_score_verdict(self, user, distraction_stats: dict) -> str:
         """Generate a verdict based on user scores"""

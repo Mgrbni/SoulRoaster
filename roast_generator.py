@@ -44,9 +44,14 @@ class RoastGenerator:
         # Create a dynamic prompt based on the user's message
         prompt = self._create_roast_prompt(user_message, username)
         
+        self.logger.info(f"Generating roast for {username} with message: {user_message[:50]}...")
+        self.logger.debug(f"Full prompt: {prompt}")
+        
         try:
             # the newest OpenAI model is "gpt-4o" which was released May 13, 2024.
             # do not change this unless explicitly requested by the user
+            self.logger.info("Making OpenAI API call...")
+            
             response = self.client.chat.completions.create(
                 model="gpt-4o",
                 messages=[
@@ -73,16 +78,24 @@ class RoastGenerator:
                 frequency_penalty=0.3   # Reduce repetition
             )
             
+            self.logger.info("OpenAI API call successful!")
+            self.logger.debug(f"Raw response: {response}")
+            
             roast = response.choices[0].message.content.strip() if response.choices[0].message.content else "My creativity module malfunctioned. Consider it a mercy! 🤖"
+            
+            self.logger.info(f"Generated roast: {roast[:100]}...")
             
             # Add some Mongo Tom savage flair if the response seems too tame
             if len(roast) < 50 or not any(profanity in roast.lower() for profanity in ['fuck', 'shit', 'damn', 'hell']):
+                self.logger.info("Adding savage flair to tame roast...")
                 roast = self._add_savage_flair(roast)
             
             return roast
             
         except Exception as e:
-            self.logger.error(f"OpenAI API error: {e}")
+            self.logger.error(f"OpenAI API error details: {type(e).__name__}: {str(e)}")
+            self.logger.error(f"API Key present: {'Yes' if self.client.api_key else 'No'}")
+            self.logger.error(f"Prompt that failed: {prompt}")
             raise
     
     def _create_roast_prompt(self, user_message: str, username: str) -> str:

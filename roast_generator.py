@@ -36,6 +36,7 @@ class RoastGenerator:
             
         except Exception as e:
             self.logger.error(f"Error generating roast: {e}")
+            print(f"OpenAI error: {e}")  # LOG THE ERROR FOR DEBUGGING
             # Return a fallback roast
             return self._get_fallback_roast()
     
@@ -96,6 +97,7 @@ class RoastGenerator:
             self.logger.error(f"OpenAI API error details: {type(e).__name__}: {str(e)}")
             self.logger.error(f"API Key present: {'Yes' if self.client.api_key else 'No'}")
             self.logger.error(f"Prompt that failed: {prompt}")
+            print(f"OpenAI error: {e}")  # LOG THE ERROR FOR DEBUGGING
             raise
     
     def _create_roast_prompt(self, user_message: str, username: str) -> str:

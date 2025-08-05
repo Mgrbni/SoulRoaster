@@ -1,0 +1,150 @@
+import csv
+import datetime
+import os
+
+# ========== VERISM CORE FUNCTIONS ==========
+def perception_filter(clarity_score, bias_index):
+    return max(0, min(1, clarity_score - bias_index))
+
+def forecast_logic(power_inputs, utilities, probabilities):
+    return sum(p * u * prob for p, u, prob in zip(power_inputs, utilities, probabilities))
+
+def ethical_strike_index(damage, exploit_factor, justification_buffer):
+    return max(0, (damage * exploit_factor) - justification_buffer)
+
+def decision_quality_score(Fx, U, ESI, Pt):
+    return (Fx + U - ESI) * Pt
+
+def dominion(deltaB, DQS, ER, T):
+    # deltaB: list of behavior changes, T: cycles
+    return sum((db * dqs - er) for db, dqs, er in zip(deltaB, DQS, ER)) / (T if T != 0 else 1)
+
+def deception_index(EMt, BPt, PDI, Kt):
+    return EMt + BPt + PDI - Kt
+
+# ========== BLACK-BOX LOGGER ==========
+class BlackBoxLogger:
+    def __init__(self, log_file="verism_blackbox.csv"):
+        self.log_file = log_file
+        if not os.path.exists(self.log_file):
+            with open(self.log_file, 'w', newline='') as file:
+                writer = csv.writer(file)
+                writer.writerow(["Timestamp", "Event", "Action", "DQS", "Dominion", "ESI", "Roast", "Details"])
+
+    def log(self, event, action, dqs, dominion, esi, roast, details):
+        with open(self.log_file, 'a', newline='') as file:
+            writer = csv.writer(file)
+            writer.writerow([datetime.datetime.now().isoformat(), event, action, dqs, dominion, esi, roast, details])
+
+# ========== ROAST ESCALATION ENGINE ==========
+class MongoTomRoast:
+    def __init__(self):
+        self.history = {}
+        self.base_roasts = [
+            "Get your shit together.",
+            "Did you seriously just repeat that mistake?",
+            "You're a living Dunning-Kruger graph.",
+            "Did a worm program your cortex, or is this just you at baseline?",
+            "This error has a higher exploitability score than your entire residency program.",
+            "You call that an ethical action? My ass could forecast better in a coma.",
+            "Recursive error detected—escalating roast protocol.",
+            "Congratulations, you've reached idiot singularity. Correction protocol: mandatory."
+        ]
+
+    def roast(self, event, repeat_count, dqs, esi, dominion):
+        idx = min(repeat_count, len(self.base_roasts)-1)
+        base = self.base_roasts[idx]
+        # Escalate for low scores
+        if dqs < 0.5:
+            base += " DQS in the red—you failed upward."
+        if esi > 0.7:
+            base += " Ethical risk maxed—time for self-audit, clown."
+        if dominion < 1:
+            base += " Your dominion is collapsing faster than your patience."
+        return base
+
+    def update_history(self, event):
+        self.history.setdefault(event, 0)
+        self.history[event] += 1
+        return self.history[event]
+
+# ========== SELF-IMPROVEMENT MODULE ==========
+class SelfImprovementModule:
+    def __init__(self):
+        self.bias_log = []
+        self.performance_log = []
+
+    def audit(self, dqs, esi):
+        feedback = []
+        if dqs < 0.5:
+            feedback.append("Decision quality low—review logic, recalibrate perception filter.")
+        if esi > 0.7:
+            feedback.append("Ethics drift detected—review justifications, raise standards.")
+        if not feedback:
+            feedback.append("Action within tolerances. No correction required.")
+        self.performance_log.append((dqs, esi, feedback))
+        return " | ".join(feedback)
+
+    def evolve_roast(self, roast):
+        # Simple drift: escalate if same error persists
+        return roast + " (Escalated: Pattern recognized.)" if "recursive error" in roast else roast
+
+# ========== MAIN AGENT LOOP ==========
+class MongoTomAgent:
+    def __init__(self):
+        self.logger = BlackBoxLogger()
+        self.roaster = MongoTomRoast()
+        self.self_improvement = SelfImprovementModule()
+
+    def process_event(self, event, action, clarity, bias, damage, exploit, justification,
+                      power_inputs, utilities, probabilities, deltaB, DQS_prev, ER, T, EMt, BPt, PDI, Kt):
+        # 1. Calculate Perception
+        Pt = perception_filter(clarity, bias)
+        # 2. Forecast
+        Fx = forecast_logic(power_inputs, utilities, probabilities)
+        # 3. Ethics
+        ESI = ethical_strike_index(damage, exploit, justification)
+        # 4. DQS
+        U = sum(utilities)  # Utility can be customized
+        dqs = decision_quality_score(Fx, U, ESI, Pt)
+        # 5. Dominion
+        dom = dominion(deltaB, [dqs], [ER], T)
+        # 6. Deception Index (optionally used)
+        vdi = deception_index(EMt, BPt, PDI, Kt)
+
+        # 7. Pattern Check & Roast
+        repeat_count = self.roaster.update_history(event)
+        roast = self.roaster.roast(event, repeat_count, dqs, ESI, dom)
+        roast = self.self_improvement.evolve_roast(roast)
+        audit_feedback = self.self_improvement.audit(dqs, ESI)
+
+        # 8. Log
+        details = f"Perception={Pt:.2f}, DQS={dqs:.2f}, Dominion={dom:.2f}, ESI={ESI:.2f}, VDI={vdi:.2f}, Feedback={audit_feedback}"
+        self.logger.log(event, action, dqs, dom, ESI, roast, details)
+
+        return {
+            "Perception": Pt,
+            "Forecast": Fx,
+            "DQS": dqs,
+            "Dominion": dom,
+            "ESI": ESI,
+            "VDI": vdi,
+            "Roast": roast,
+            "Audit": audit_feedback,
+            "Details": details
+        }
+
+# ========== EXAMPLE USAGE ==========
+if __name__ == "__main__":
+    mongo = MongoTomAgent()
+    # Example input (these would come from your Notion/Telegram/tasks/whatever)
+    report = mongo.process_event(
+        event="Missed_Deadline",
+        action="Forgot Task",
+        clarity=0.7, bias=0.3,
+        damage=0.5, exploit=1.1, justification=0.1,
+        power_inputs=[0.9], utilities=[0.6], probabilities=[0.8],
+        deltaB=[1.0], DQS_prev=0.5, ER=0.2, T=1,
+        EMt=1.2, BPt=1.3, PDI=0.4, Kt=0.7
+    )
+    print(report)

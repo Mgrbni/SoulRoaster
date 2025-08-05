@@ -1,27 +1,35 @@
 #!/usr/bin/env python3
 """
-Mongo Tom - A Telegram bot that roasts users with OpenAI GPT-4o
-Entry point for the application
+Mongo Tom Bot - Enhanced Main Entry Point
+Comprehensive telegram bot with productivity tracking, Notion integration, and brutal roasting
 """
 
 import os
 import logging
+import asyncio
 from dotenv import load_dotenv
 from bot import MongoTomBot
 
 # Load environment variables
 load_dotenv()
 
-def main():
-    """Main entry point for Mongo Tom bot"""
-    # Configure logging
+def setup_logging():
+    """Configure logging for the bot"""
     logging.basicConfig(
+        level=logging.INFO,
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-        level=logging.INFO
+        handlers=[
+            logging.FileHandler('mongo_tom.log'),
+            logging.StreamHandler()
+        ]
     )
+
+async def main():
+    """Main function to start the enhanced bot"""
+    setup_logging()
     logger = logging.getLogger(__name__)
     
-    # Check for required environment variables
+    # Get API tokens from environment
     telegram_token = os.getenv('TELEGRAM_BOT_TOKEN') or os.getenv('TELEGRAM_TOKEN')
     openai_api_key = os.getenv('OPENAI_API_KEY')
     
@@ -33,11 +41,31 @@ def main():
         logger.error("OPENAI_API_KEY environment variable is required")
         return
     
-    logger.info("Starting Mongo Tom bot...")
+    # Optional API keys for enhanced features
+    notion_secret = os.getenv('NOTION_INTEGRATION_SECRET')
+    giphy_key = os.getenv('GIPHY_API_KEY')
     
-    # Initialize and start the bot
-    bot = MongoTomBot(telegram_token, openai_api_key)
-    bot.run()
+    if not notion_secret:
+        logger.warning("NOTION_INTEGRATION_SECRET not found - Notion integration will be disabled")
+    
+    if not giphy_key:
+        logger.warning("GIPHY_API_KEY not found - Will use static GIFs")
+    
+    # Create and start the enhanced bot
+    logger.info("🔥 Starting Mongo Tom - Enhanced Brutal Productivity Tracker & Roast Master...")
+    logger.info("Features: Notion integration, Scheduled abuse, Media roasts, Distraction detection")
+    
+    mongo_tom = MongoTomBot(telegram_token, openai_api_key)
+    
+    try:
+        await mongo_tom.start_bot()
+    except KeyboardInterrupt:
+        logger.info("Bot stopped by user")
+        await mongo_tom.stop_bot()
+    except Exception as e:
+        logger.error(f"Bot crashed: {e}")
+        await mongo_tom.stop_bot()
+        raise
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    asyncio.run(main())

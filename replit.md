@@ -27,7 +27,7 @@ The application follows a modular design with clear separation of concerns:
 Implements user-based rate limiting with a 5-second cooldown period between roasts per user to prevent spam and manage API costs.
 
 ### Personality System
-The bot maintains consistent character through predefined personality traits that influence roast generation, ensuring coherent and entertaining responses.
+The bot maintains an extremely brutal and savage character with zero filter. Uses explicit language, creative profanity, and maximum cruelty in all roasts. Completely unfiltered with harsh insults and offensive language designed to be as brutal as possible.
 
 ### Threading Model
 Uses thread pool execution for synchronous OpenAI API calls within the async Telegram bot framework, preventing blocking operations.

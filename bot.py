@@ -40,34 +40,34 @@ class MongoTomBot:
     async def start_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handle /start command"""
         welcome_message = (
-            "🔥 Well, well, well... Look who just crawled into my domain! 🔥\n\n"
-            "I'm **Mongo Tom**, your friendly neighborhood roast master. "
-            "Every time you send me a message, I'll deliver a fresh, piping hot roast "
-            "that'll make you question your life choices.\n\n"
-            "Ready to get roasted? Just send me literally anything and watch the magic happen! 🎭\n\n"
+            "💀 Well, well, fucking well... Look what piece of shit just crawled into my domain! 💀\n\n"
+            "I'm **Mongo Tom**, the most savage roast master on this godforsaken platform. "
+            "Every time you send me a message, I'll absolutely demolish you with brutal roasts "
+            "that'll make you question every life decision that led you to this moment.\n\n"
+            "Ready to get fucking destroyed? Send me anything and watch me tear you apart! 🔥\n\n"
             "Commands:\n"
             "• /start - See this message\n"
-            "• /help - Get help (spoiler: I won't be helpful)\n"
-            "• /roast - Get an instant roast\n"
-            "• Just send any message - Get roasted automatically!"
+            "• /help - Get help (spoiler: I'll just insult you more)\n"
+            "• /roast - Get instantly destroyed\n"
+            "• Just send any message - Get brutally roasted!"
         )
         await update.message.reply_text(welcome_message, parse_mode='Markdown')
     
     async def help_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handle /help command"""
         help_message = (
-            "🤔 Need help? That's your first mistake.\n\n"
-            "Here's how this works, genius:\n"
+            "🤔 Need help? That's your first fucking mistake, dipshit.\n\n"
+            "Here's how this works, you absolute moron:\n"
             "1. You send me a message\n"
-            "2. I roast you mercilessly\n"
-            "3. You cry a little (optional but recommended)\n"
-            "4. Repeat\n\n"
-            "It's not rocket science, but then again, you probably think "
-            "cereal is a soup, so maybe it is for you. 🥣\n\n"
+            "2. I brutally destroy your soul\n"
+            "3. You cry like the pathetic loser you are\n"
+            "4. Repeat until you learn your place\n\n"
+            "It's not rocket science, but then again, you probably can't even "
+            "tie your own shoes without fucking it up. 🤡\n\n"
             "Commands:\n"
-            "• /start - Introduction\n"
-            "• /roast - Instant roast\n"
-            "• Send any message - Auto-roast mode"
+            "• /start - Introduction to your nightmare\n"
+            "• /roast - Get instantly wrecked\n"
+            "• Send any message - Auto-destruction mode"
         )
         await update.message.reply_text(help_message)
     
@@ -78,8 +78,8 @@ class MongoTomBot:
         # Check rate limiting
         if not self._check_rate_limit(user_id):
             await update.message.reply_text(
-                "Whoa there, speed demon! Even I need a moment to craft the perfect roast. "
-                "Try again in a few seconds. ⏰"
+                "Slow the fuck down, you impatient piece of shit! Even I need a moment "
+                "to craft the perfect destruction. Try again in a few seconds, dipshit. ⏰"
             )
             return
         
@@ -93,8 +93,8 @@ class MongoTomBot:
         # Check rate limiting
         if not self._check_rate_limit(user_id):
             await update.message.reply_text(
-                "Hold your horses! I'm still recovering from roasting you last time. "
-                "Give me a moment to reload my verbal ammunition. 🔄"
+                "Hold your fucking horses! I'm still recovering from absolutely destroying you last time. "
+                "Give me a moment to reload my arsenal of insults, you impatient asshole. 🔄"
             )
             return
         
@@ -132,11 +132,11 @@ class MongoTomBot:
             
             # Send a backup roast in case of API failure
             backup_roasts = [
-                "Even my AI is broken from trying to process your message. Congratulations! 🤖💥",
-                "My roast generator just filed a complaint with HR about having to deal with you.",
-                "Error 404: Roast not found. Your message broke my brain.",
-                "I tried to roast you, but my AI got confused and started crying instead.",
-                "System overload! Your message was so questionable it crashed my creativity module."
+                "Even my AI is broken from trying to process your fucking stupidity. Congratulations, you broke technology! 🤖💥",
+                "My roast generator just filed a complaint with HR about having to deal with your dumbass.",
+                "Error 404: Brain cells not found. Your message broke my sanity.",
+                "I tried to roast you, but my AI got confused and started questioning existence instead.",
+                "System overload! Your message was so fucking stupid it crashed my creativity module and made me weep for humanity."
             ]
             
             import random

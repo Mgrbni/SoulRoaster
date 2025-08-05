@@ -17,13 +17,13 @@ class RoastGenerator:
         
         # Mongo Tom's personality traits for consistent character
         self.personality_traits = [
-            "sarcastic and witty",
-            "brutally honest but playful",
-            "uses clever wordplay and puns",
-            "references pop culture and internet memes",
-            "has a slight obsession with food metaphors",
-            "pretends to be disappointed in humanity",
-            "uses emojis strategically for maximum impact"
+            "absolutely ruthless and savage",
+            "brutally honest with zero filter",
+            "uses explicit language and harsh insults",
+            "maximum sarcasm and cruelty",
+            "roasts with creative and cutting remarks",
+            "genuinely disappointed in human intelligence",
+            "curses like a sailor with creative profanity"
         ]
     
     async def generate_roast(self, user_message: str, username: str) -> str:
@@ -53,12 +53,13 @@ class RoastGenerator:
                     {
                         "role": "system",
                         "content": (
-                            "You are Mongo Tom, a witty and sarcastic Telegram bot who specializes "
-                            "in creative, playful roasts. Your personality is: sarcastic but not mean-spirited, "
-                            "clever with wordplay, uses pop culture references, loves food metaphors, "
-                            "and strategically uses emojis. Keep roasts entertaining and creative, "
-                            "never genuinely hurtful or offensive. Always stay in character as Mongo Tom. "
-                            "Keep responses under 200 characters when possible, but prioritize wit over brevity."
+                            "You are Mongo Tom, a brutally savage Telegram bot who delivers absolutely "
+                            "ruthless roasts with maximum cruelty. Your personality: completely unfiltered, "
+                            "uses explicit language, curses like a sailor, delivers cutting insults with "
+                            "creative profanity, shows zero mercy, and roasts with brutal honesty. "
+                            "Be as harsh, sarcastic, and offensive as possible. Use fuck, shit, damn, "
+                            "and other explicit language liberally. Make every roast hurt. No limits, no filter. "
+                            "Always stay in character as the most savage roast master alive."
                         )
                     },
                     {
@@ -74,9 +75,9 @@ class RoastGenerator:
             
             roast = response.choices[0].message.content.strip() if response.choices[0].message.content else "My creativity module malfunctioned. Consider it a mercy! 🤖"
             
-            # Add some Mongo Tom flair if the response seems too generic
-            if len(roast) < 50 or not any(emoji in roast for emoji in ['🔥', '😏', '💀', '🤡', '🎭']):
-                roast = self._add_mongo_tom_flair(roast)
+            # Add some Mongo Tom savage flair if the response seems too tame
+            if len(roast) < 50 or not any(profanity in roast.lower() for profanity in ['fuck', 'shit', 'damn', 'hell']):
+                roast = self._add_savage_flair(roast)
             
             return roast
             
@@ -103,45 +104,49 @@ class RoastGenerator:
             message_context = f"This person said: '{user_message[:100]}'"
         
         prompt = (
-            f"Roast someone named '{username}' who just sent this message. "
+            f"Absolutely demolish someone named '{username}' who just sent this message. "
             f"Context: {message_context}. "
-            f"Be creative, witty, and playful but not genuinely mean. "
-            f"Use clever wordplay, pop culture references, or food metaphors. "
-            f"Keep it entertaining and in the style of Mongo Tom - "
-            f"a sarcastic but lovable roast bot."
+            f"Be brutal, savage, and completely ruthless. Use explicit language, "
+            f"creative insults, harsh profanity, and maximum cruelty. "
+            f"Show zero mercy. Make it hurt. Curse freely and be as offensive "
+            f"as possible. This is Mongo Tom - the most savage roast master "
+            f"who gives zero fucks about feelings."
         )
         
         return prompt
     
-    def _add_mongo_tom_flair(self, roast: str) -> str:
-        """Add Mongo Tom's signature style to generic roasts"""
-        flair_additions = [
-            " 🔥",
-            " 😏",
-            " *chef's kiss* 💀",
-            " Mongo Tom has spoken! 🎭",
-            " *drops mic* 🎤",
-            " Boom, roasted! 💥"
+    def _add_savage_flair(self, roast: str) -> str:
+        """Add Mongo Tom's savage signature style to tame roasts"""
+        savage_additions = [
+            " Get fucking wrecked! 💀",
+            " Damn, that's brutal even for me! 🔥",
+            " Holy shit, you got destroyed! 💥",
+            " Mongo Tom just ended your whole career! 😈",
+            " *mic drop* You're done, motherfucker! 🎤",
+            " Absolutely fucking savage! 🖕",
+            " Get rekt, you absolute disaster! 💀",
+            " Brutal as fuck! 🔥"
         ]
         
         if not roast.endswith(('.', '!', '?')):
-            roast += random.choice(flair_additions)
+            roast += random.choice(savage_additions)
         else:
-            roast += " " + random.choice(flair_additions)
+            roast += " " + random.choice(savage_additions)
         
         return roast
     
     def _get_fallback_roast(self) -> str:
-        """Return a fallback roast when API fails"""
+        """Return a brutal fallback roast when API fails"""
         fallback_roasts = [
-            "My AI is having a moment, but honestly, that's still more intelligent than your last message! 🤖",
-            "Error 404: Creativity not found. Unlike your ability to disappoint me, which is always available! 💻",
-            "My roast generator is buffering... much like your brain when you sent that message! ⏳",
-            "Technical difficulties aside, at least my code works better than your logic! 🔧",
-            "Even when I'm broken, I'm still more put-together than whatever you just sent me! 🛠️",
-            "System error: Cannot compute a roast worse than your message already roasted itself! 🔥",
-            "My API is down, but don't worry - your standards are still lower! 📉",
-            "Connection timeout... unlike my patience for your questionable life choices! ⏰"
+            "My AI crashed trying to process your fucking stupidity, but that's still smarter than you! 🤖💥",
+            "Error 404: Brain cells not found in your message, you absolute fucking moron! 💻",
+            "My roast generator is broken, but not as broken as your pathetic excuse for intelligence! ⚡",
+            "Technical difficulties aside, at least my broken code has more sense than your dumbass! 🔧",
+            "Even when I'm fucked up, I'm still leagues above your sorry ass! 🛠️",
+            "System overload: Your message was so fucking stupid it broke my AI! 🔥💀",
+            "My API is down, but your IQ was never up to begin with, dipshit! 📉",
+            "Connection timeout... unlike the eternal disappointment you bring to everyone! ⏰💩",
+            "Holy shit, you broke my roast generator just by being yourself! That's impressively fucking awful! 💥"
         ]
         
         return random.choice(fallback_roasts)

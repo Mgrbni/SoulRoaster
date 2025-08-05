@@ -4,6 +4,9 @@ Mongo Tom Bot - Enhanced Main Entry Point
 Comprehensive telegram bot with productivity tracking, Notion integration, and brutal roasting
 """
 
+import nest_asyncio
+nest_asyncio.apply()
+
 import os
 import logging
 import asyncio
@@ -68,12 +71,6 @@ async def main():
         raise
 
 if __name__ == "__main__":
-    import asyncio
-    try:
-        asyncio.get_event_loop().run_until_complete(main())
-    except RuntimeError:
-        # Already running? Classic Replit shit.
-        import nest_asyncio
-        nest_asyncio.apply()
-        asyncio.get_event_loop().run_until_complete(main())
+    loop = asyncio.get_event_loop()
+    loop.run_until_complete(main())
 

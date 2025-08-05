@@ -63,7 +63,7 @@ class ProductivityEvent(Base):
     description = Column(Text)
     timestamp = Column(DateTime, default=datetime.utcnow)
     points = Column(Float, default=0.0)
-    metameta_data = Column(JSON)  # Additional data like task details, etc.
+    meta_data = Column(JSON)  # Additional data like task details, etc.
 
 
 
@@ -100,7 +100,7 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def create_tables():
     """Create all database tables"""
-    Base.meta_data.create_all(bind=engine)
+    Base.metadata.create_all(bind=engine)
 
 def get_db():
     """Get database session"""

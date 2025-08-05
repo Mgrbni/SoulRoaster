@@ -5,7 +5,6 @@ Handles all Telegram bot interactions, productivity tracking, and advanced featu
 
 import logging
 import time
-import asyncio
 from collections import defaultdict
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
@@ -682,7 +681,8 @@ Choose your preferred language of abuse! 🗣️💀"""
             self.logger.info("Mongo Tom bot started successfully with all enhanced features!")
             
             # Keep the bot running
-            await self.application.updater.idle()
+            await self.application.run_polling()
+
             
         except Exception as e:
             self.logger.error(f"Error starting bot: {e}")

@@ -32,7 +32,7 @@ async def main():
     # Get API tokens from environment
     telegram_token = os.getenv('TELEGRAM_BOT_TOKEN') or os.getenv('TELEGRAM_TOKEN')
     openai_api_key = os.getenv('OPENAI_API_KEY')
-    
+
     if not telegram_token:
         logger.error("TELEGRAM_BOT_TOKEN or TELEGRAM_TOKEN environment variable is required")
         return

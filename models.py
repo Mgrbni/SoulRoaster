@@ -63,7 +63,8 @@ class ProductivityEvent(Base):
     description = Column(Text)
     timestamp = Column(DateTime, default=datetime.utcnow)
     points = Column(Float, default=0.0)
-    metadata = Column(JSON)  # Additional data like task details, etc.
+    metameta_data = Column(JSON)  # Additional data like task details, etc.
+
 
 
 class ScheduledAbuse(Base):
@@ -99,7 +100,7 @@ SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def create_tables():
     """Create all database tables"""
-    Base.metadata.create_all(bind=engine)
+    Base.meta_data.create_all(bind=engine)
 
 def get_db():
     """Get database session"""

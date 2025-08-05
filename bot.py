@@ -39,6 +39,9 @@ class MongoTomBot:
     
     async def start_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handle /start command"""
+        if not update.message:
+            return
+            
         welcome_message = (
             "💀 Well, well, fucking well... Look what piece of shit just crawled into my domain! 💀\n\n"
             "I'm **Mongo Tom**, the most savage roast master on this godforsaken platform. "
@@ -55,6 +58,9 @@ class MongoTomBot:
     
     async def help_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handle /help command"""
+        if not update.message:
+            return
+            
         help_message = (
             "🤔 Need help? That's your first fucking mistake, dipshit.\n\n"
             "Here's how this works, you absolute moron:\n"
@@ -73,6 +79,9 @@ class MongoTomBot:
     
     async def roast_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handle /roast command - instant roast"""
+        if not update.effective_user or not update.message:
+            return
+            
         user_id = update.effective_user.id
         
         # Check rate limiting
@@ -87,6 +96,9 @@ class MongoTomBot:
     
     async def handle_message(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         """Handle all incoming text messages with roasts"""
+        if not update.effective_user or not update.message or not update.message.text:
+            return
+            
         user_id = update.effective_user.id
         message_text = update.message.text
         
@@ -113,6 +125,9 @@ class MongoTomBot:
     
     async def _send_roast(self, update: Update, user_message: str):
         """Generate and send a roast to the user"""
+        if not update.message or not update.effective_user:
+            return
+            
         try:
             # Show typing indicator
             await update.message.chat.send_action(action="typing")

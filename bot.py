@@ -15,6 +15,7 @@ from scheduler import MongoTomScheduler
 from media_handler import MediaHandler
 from insult_packs import InsultPackManager
 from distraction_detector import DistractionDetector
+from rate_limiter import GPTRateLimiter
 from datetime import datetime, timedelta
 
 class MongoTomBot:
@@ -29,6 +30,7 @@ class MongoTomBot:
         self.media_handler = MediaHandler()
         self.insult_packs = InsultPackManager()
         self.distraction_detector = DistractionDetector()
+        self.gpt_rate_limiter = GPTRateLimiter(max_requests=5, window_seconds=3600)
         
         # Rate limiting: track user message timestamps
         self.user_last_message = defaultdict(float)
@@ -65,6 +67,7 @@ class MongoTomBot:
         self.application.add_handler(CommandHandler("notion", self.notion_command))
         self.application.add_handler(CommandHandler("pack", self.pack_command))
         self.application.add_handler(CommandHandler("language", self.language_command))
+        self.application.add_handler(CommandHandler("usage", self.usage_command))
         
         # Message handler for all text messages
         self.application.add_handler(
@@ -107,6 +110,7 @@ class MongoTomBot:
             "Commands:\n"
             "• /start - Introduction to your nightmare\n"
             "• /roast - Get instantly wrecked\n"
+            "• /usage - Check your GPT usage limits\n"
             "• Send any message - Auto-destruction mode"
         )
         await update.message.reply_text(help_message)
@@ -186,6 +190,17 @@ class MongoTomBot:
             await update.message.reply_text(
                 "Hold your fucking horses! I'm still recovering from absolutely destroying you last time. "
                 "Give me a moment to reload my arsenal of insults, you impatient asshole. 🔄"
+            )
+            return
+        
+        # Check GPT usage rate limiting
+        if not self.gpt_rate_limiter.can_use_gpt(user_id):
+            usage_stats = self.gpt_rate_limiter.get_user_usage(user_id)
+            await update.message.reply_text(
+                f"Whoa there, {username}! You've used up your {usage_stats['max_requests']} GPT roasts "
+                f"for this hour. Even my AI needs a break from your stupidity! 😤\n\n"
+                f"Try again in {usage_stats['time_until_reset_minutes']:.0f} minutes, you greedy dipshit. "
+                f"Or get a fucking premium subscription if you want unlimited abuse! 💰"
             )
             return
         
@@ -483,6 +498,32 @@ Use: `/pack [name]` to switch styles
 Example: `/pack gamer` for gaming insults
 
 Choose your preferred method of destruction! 💀"""
+
+    
+    async def usage_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        """Show user's GPT usage statistics"""
+        if not update.effective_user or not update.message:
+            return
+            
+        user_id = str(update.effective_user.id)
+        username = update.effective_user.username or update.effective_user.first_name or "Anonymous"
+        
+        usage_stats = self.gpt_rate_limiter.get_user_usage(user_id)
+        
+        usage_text = f"""📊 **GPT USAGE STATS for {username}**
+
+**Current Period:**
+• Requests Used: {usage_stats['requests_used']}/{usage_stats['max_requests']} 🔥
+• Requests Remaining: {usage_stats['requests_remaining']} ✨
+• Time Window: {usage_stats['window_hours']} hours
+• Reset in: {usage_stats['time_until_reset_minutes']:.0f} minutes ⏰
+
+**Rate Limit Status:** {'🚫 MAXED OUT' if usage_stats['requests_remaining'] == 0 else '✅ AVAILABLE'}
+
+Stop being so fucking needy, {username}! Use your roasts wisely! 💀"""
+
+        await update.message.reply_text(usage_text, parse_mode='Markdown')
+
             
             await update.message.reply_text(pack_text, parse_mode='Markdown')
         else:

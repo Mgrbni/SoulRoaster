@@ -8,8 +8,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import create_engine, Column, Integer, String, DateTime, Float, Boolean, Text, JSON
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy.dialects.postgresql import UUID
-import uuid
+
 
 Base = declarative_base()
 
@@ -94,8 +93,8 @@ class NotionTask(Base):
 
 
 # Database connection and session management
-DATABASE_URL = os.getenv('DATABASE_URL')
-engine = create_engine(DATABASE_URL)
+# Using SQLite instead of PostgreSQL
+engine = create_engine("sqlite:///mongo_tom.db")
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 def create_tables():

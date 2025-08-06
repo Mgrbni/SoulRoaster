@@ -44,6 +44,8 @@ async def main():
         logger.error("OPENAI_API_KEY environment variable is required")
         return
     
+    logger.info("Using SQLite database: mongo_tom.db")
+    
     # Optional API keys for enhanced features
     notion_secret = os.getenv('NOTION_INTEGRATION_SECRET')
     giphy_key = os.getenv('GIPHY_API_KEY')
